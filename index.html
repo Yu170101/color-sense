@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Color Sense 色彩感知練習，在 60 秒內找出不同的色塊。">
+<title>Color Sense｜色彩感知互動遊戲</title>
+<link rel="stylesheet" href="./css/style.css">
+<script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<header class="site-header wrap">
+  <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"></span>Color Sense</a>
+  <p class="record">最佳紀錄 <strong id="header-best">零分</strong></p>
+</header>
+<main class="wrap">
+  <section id="home" aria-labelledby="home-title">
+    <div class="hero">
+      <div class="intro">
+        <p class="eyebrow">色彩感知練習</p>
+        <h1 id="home-title">Color<br><em>Sense.</em></h1>
+        <p class="description">在細微的色彩之間，發現不一樣的存在。<br>準備好挑戰你的觀察力了嗎？</p>
+      </div>
+      <div class="art" aria-hidden="true"><div class="orbit"></div><div class="petal pink"></div><div class="petal green"></div><div class="petal blue"></div><div class="petal light"></div><span class="spark one">✧</span><span class="spark two">✦</span></div>
+    </div>
+    <div class="details">
+      <article class="card">
+        <h2><span class="icon sage" aria-hidden="true">◰</span>玩法說明</h2>
+        <ol>
+          <li><strong>找出不同的色塊</strong><span>每一關只有一格顏色略有不同。</span></li>
+          <li><strong>在 60 秒內完成挑戰</strong><span>答對得 1 分並進入下一關，答錯扣 3 秒。</span></li>
+          <li><strong>用你習慣的方式作答</strong><span>點擊、觸控，或用方向鍵移動後按 Enter 或空白鍵。</span></li>
+        </ol>
+      </article>
+      <article class="card" id="environment">
+        <h2 id="environment-title" tabindex="-1"><span class="icon rose" aria-hidden="true">☼</span>遊戲前環境確認</h2>
+        <div class="checklist">
+          <label><input type="checkbox">我已關閉夜間模式或抗藍光濾鏡。</label>
+          <label><input type="checkbox">我已將螢幕調整至舒適且足夠的亮度。</label>
+          <label><input type="checkbox">我目前在光線均勻、沒有強烈反光的環境。</label>
+          <label><input type="checkbox">我了解遊戲結果不能作為醫療診斷。</label>
+        </div>
+        <p id="check-message" role="status"></p>
+        <button class="primary" id="prepare">開始遊戲 <span aria-hidden="true">✦</span></button>
+      </article>
+    </div>
+    <div class="disclaimer"></div>
+  </section>
+  <section id="play" class="game" aria-labelledby="play-title" hidden>
+    <div class="game-top">
+      <p>第 <strong id="level">1</strong> 關</p>
+      <p>得分 <strong id="score">0</strong></p>
+      <p>剩餘 <strong id="seconds">60</strong> 秒</p>
+      <button class="secondary" id="pause">暫停</button>
+    </div>
+    <progress id="progress" max="60000" value="60000" aria-label="剩餘時間"></progress>
+    <h1 id="play-title">找出不同的色塊</h1>
+    <p id="feedback" role="status"></p>
+    <div class="board">
+      <div id="tiles" class="tiles" aria-label="色塊選項" role="group"></div>
+      <div id="paused" class="paused" hidden><p>遊戲已暫停</p><button id="resume" class="primary">繼續遊戲</button></div>
+    </div>
+  </section>
+  <section id="results" class="result card" aria-labelledby="result-title" hidden>
+    <p class="eyebrow">本局結果</p>
+    <h1 id="result-title" tabindex="-1">挑戰完成</h1>
+    <dl class="metrics">
+      <div><dt>本次得分</dt><dd id="result-score"></dd></div>
+      <div><dt>完成關卡</dt><dd id="result-levels"></dd></div>
+      <div><dt>正確率</dt><dd id="result-accuracy"></dd></div>
+      <div><dt>最佳成績</dt><dd id="result-best"></dd></div>
+    </dl>
+    <p>讓眼睛休息一下，看看遠方。</p>
+    <div class="actions"><button class="primary" id="restart">再玩一次</button><button class="secondary" id="return">返回首頁</button></div>
+    <div class="disclaimer"></div>
+  </section>
+</main>
+<footer class="wrap"><span>Color Sense</span><span>色彩感知練習</span></footer>
+</body>
+</html>
